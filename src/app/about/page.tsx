@@ -12,7 +12,7 @@ import {
   UserGroupIcon,
 } from "@hugeicons/core-free-icons";
 import { siteConfig } from "@/lib/metadata";
-import { allComponents, availableComponents } from "@/lib/component-catalog";
+import { allComponents, statusCounts } from "@/lib/component-catalog";
 import { Button, ButtonArrow } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout/page-header";
 import { FrameSection } from "@/components/layout/frame";
@@ -51,9 +51,9 @@ export default function AboutPage() {
       <FrameSection className="py-12">
         <Block id="what" title="What it is" icon={CubeIcon}>
           <p>
-            FMUI ships {allComponents.length} planned components across six categories. {availableComponents.length} are
-            built today with working demos and real source code; the rest are listed as coming soon so you can see the
-            roadmap without being misled about what exists.
+            FMUI ships {allComponents.length} components across six categories. {statusCounts.available} are
+            available today with working demos and real source code; {statusCounts.preview} are in preview while
+            they are being polished.
           </p>
           <p>
             Each component is a single TypeScript file styled with Tailwind CSS v4. They rely on a handful of
