@@ -1,0 +1,30 @@
+name: Component request
+description: Suggest a new component for the catalog
+title: "[Component]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Component name
+      placeholder: "Date Range Picker"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: The problem it solves and the main interactions it needs.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference or example
+      description: A link or screenshot of something similar, if you have one. Please do not paste code from a paid library.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I would like to build this component myself

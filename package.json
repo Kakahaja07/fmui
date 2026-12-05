@@ -1,7 +1,15 @@
 {
   "name": "fmui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "description": "Free Modern UI: copyable React components for Next.js and Tailwind CSS, with live demos and docs at fmui.dev.",
+  "license": "MIT",
+  "author": "Prashant Sharma",
+  "homepage": "https://fmui.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kakahaja07/fmui.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
