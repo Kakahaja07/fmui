@@ -1,12 +1,11 @@
 # FMUI
 
-Free Modern UI: a collection of 50 planned React components you copy into your own project and own. This repository contains the website ([fmui.dev](https://fmui.dev)) and the component source.
+Free Modern UI: a collection of 70 React components you copy into your own project and own. This repository contains the website ([fmui.dev](https://fmui.dev)) and the component source.
 
 ## Status
 
-- 20 components are available with live demos, documentation, and source code.
-- 4 more are in preview: Progress Ring, Animated Counter, Morphing Dialog, and Floating Dock.
-- 26 are listed as coming soon. They have catalog entries only: no source, no install command, and `noindex`.
+- 66 components are available with live demos, documentation, and source code.
+- 4 more are in preview: Progress Ring, Animated Number Counter, Morphing Dialog, and Floating Dock.
 - Blocks (full page sections) are planned; the Blocks page shows the plan, not downloads.
 - The shadcn registry endpoint (`fmui.dev/r/*.json`) is not live yet. Install commands on the site are labelled as illustrative; copy the source from any component page instead.
 
@@ -75,12 +74,14 @@ Every component page reads its Code tab from the real file listed in `sourceFile
 1. Create `src/registry/components/<slug>/<slug>.tsx` (client component, Tailwind classes, `cn` from `@/lib/utils`).
 2. Add `src/components/demos/<slug>-demo.tsx`, register it in `src/components/demos/index.ts`, and give it a card width in `demoLayout`.
 3. Add the docs entry in `src/content/components/index.ts`.
-4. Change the catalog entry in `src/data/components.ts` from `planned(...)` to `available(...)`.
+4. Add the catalog entry in `src/data/components.ts` with `available(...)` (or `preview(...)` while it is still being polished).
 5. Run `pnpm test` to verify the catalog invariants, then `pnpm build`.
 
 ## Contributing
 
-Issues and pull requests are welcome. For a new component, open an issue first to agree on scope, then send a pull request that includes the component, its demo, and its documentation entry.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks, and how to add a component. For a new component, open an issue first to agree on scope, then send a pull request that includes the component, its demo, and its documentation entry.
+
+Release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
