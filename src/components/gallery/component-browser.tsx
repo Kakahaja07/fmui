@@ -75,16 +75,15 @@ function BrowserView({
   return (
     <div>
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-[11px] border border-border bg-surface p-0.5 no-scrollbar" role="tablist" aria-label="Category">
+        <div className="flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-[11px] border border-border bg-surface p-0.5 no-scrollbar" role="group" aria-label="Filter by category">
           {[{ id: "all", shortName: "All" }, ...categories].map((c) => {
             const active = category === c.id;
             const count = c.id === "all" ? allComponents.length : categoryCounts[c.id as keyof typeof categoryCounts];
             return (
               <button
                 key={c.id}
-                role="tab"
                 type="button"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => setParams({ category: c.id })}
                 className={cn(
                   "flex h-7 shrink-0 items-center rounded-[8px] px-2.5 text-[13px] font-semibold transition-[color,background-color,box-shadow] duration-150",
@@ -94,7 +93,10 @@ function BrowserView({
                 )}
               >
                 {c.shortName}
-                <span className="ml-1.5 text-[11px] font-medium tabular-nums text-muted-foreground">{count}</span>
+                <span className="ml-1.5 text-[11px] font-medium tabular-nums text-muted-foreground">
+                  {count}
+                  <span className="sr-only"> {count === 1 ? "component" : "components"}</span>
+                </span>
               </button>
             );
           })}
@@ -106,6 +108,7 @@ function BrowserView({
               icon={Search01Icon}
               size={14}
               strokeWidth={2}
+              aria-hidden="true"
               className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
             />
             <input
@@ -113,7 +116,7 @@ function BrowserView({
               value={q}
               onChange={(e) => setParams({ q: e.target.value })}
               placeholder="Search components..."
-              className="h-8 w-full rounded-[9px] border border-border bg-background pl-8 pr-3 text-[13px] text-foreground shadow-xs outline-none transition-colors placeholder:text-muted-foreground hover:border-border-strong focus:border-border-strong"
+              className="h-8 w-full rounded-[9px] border border-border bg-background pl-8 pr-3 text-[13px] text-foreground shadow-xs transition-[border-color,box-shadow] placeholder:text-muted-foreground hover:border-border-strong focus:border-border-strong focus:outline-none focus:ring-2 focus:ring-ring/40"
             />
           </label>
           <DropdownMenu>
@@ -149,7 +152,7 @@ function BrowserView({
       {results.length === 0 ? (
         <div className="mt-5 flex flex-col items-center rounded-[16px] border border-dashed border-border-strong bg-background/60 px-6 py-16 text-center">
           <span className="mb-4 flex size-10 items-center justify-center rounded-[11px] border border-border bg-background text-heading shadow-xs">
-            <HugeiconsIcon icon={SearchRemoveIcon} size={18} strokeWidth={1.8} />
+            <HugeiconsIcon icon={SearchRemoveIcon} size={18} strokeWidth={1.8} aria-hidden="true" />
           </span>
           <p className="text-sm font-semibold text-heading">No components match</p>
           <p className="mt-1 max-w-xs text-sm text-muted-foreground">
