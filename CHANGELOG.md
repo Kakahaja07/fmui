@@ -4,6 +4,10 @@ All notable changes to FMUI are documented here. The site also has a changelog p
 
 ## [Unreleased]
 
+### Fixed
+
+- Accessibility on the components gallery and the Ctrl+K search: the category filter is now a labelled group of toggle buttons (`aria-pressed`) instead of tabs without panels, the gallery search field has a visible focus ring, and decorative icons and the Esc hint are hidden from screen readers.
+
 ## 0.2.0 - 2026-11-12
 
 Widget wall and the full catalog. Forty-six new components: twenty-four inspired by a wall of animated product widgets, and the twenty-two that were coming soon. Every planned component now ships with source and a live demo.

@@ -54,13 +54,13 @@ export function SearchCommandProvider({ children }: { children: React.ReactNode 
           <DialogDescription className="sr-only">Search components and pages</DialogDescription>
           <Command label="Search components and pages" loop>
             <div className="flex items-center gap-2 border-b border-border px-4">
-              <HugeiconsIcon icon={Search01Icon} size={16} strokeWidth={2} className="text-muted-foreground" />
+              <HugeiconsIcon icon={Search01Icon} size={16} strokeWidth={2} aria-hidden="true" className="text-muted-foreground" />
               <Command.Input
                 autoFocus
                 placeholder="Search components, categories, pages..."
                 className="h-12 flex-1 bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted-foreground"
               />
-              <Kbd>Esc</Kbd>
+              <Kbd aria-hidden="true">Esc</Kbd>
             </div>
             <Command.List className="max-h-[min(60vh,380px)] overflow-y-auto p-2">
               <Command.Empty className="px-3 py-10 text-center text-sm text-muted-foreground">
